@@ -1,0 +1,13 @@
+"""Worker entrypoint: discovers and runs all workflows in the `workflows` package."""
+import asyncio
+
+import mistralai.workflows as workflows
+
+
+async def main() -> None:
+    workflow_classes = workflows.discover_all_workflows_in_package("workflows")
+    await workflows.run_worker(workflow_classes)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
