@@ -9,10 +9,12 @@ Timezone conventions (Teamup API):
 - all_day events: start_dt / end_dt / start_date / end_date use "YYYY-MM-DD"
 - timed events: start_dt / end_dt use ISO 8601 with UTC offset,
   e.g. "2026-06-13T19:00:00+02:00"
+
+Note: httpx and os are imported inside the activity, not at module level,
+because the workflow sandbox restricts imports in workflow definitions.
 """
 from typing import Any, Literal, Optional
 
-import httpx
 import mistralai.workflows as workflows
 from pydantic import BaseModel
 
@@ -77,6 +79,8 @@ async def call_teamup(
     params: Optional[dict[str, Any]] = None,
     json_body: Optional[dict[str, Any]] = None,
 ) -> dict[str, Any]:
+    import httpx
+
     api_key = _require_env("TEAMUP_API_KEY")
     calendar_key = _require_env("TEAMUP_CALENDAR_KEY")
     url = f"{TEAMUP_BASE}/{calendar_key}{path}"
